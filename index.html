@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Mini Social — Supabase</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Supabase JS v1 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Mini Social (Supabase)</h1>
+      <div id="userArea" class="user-area"></div>
+    </header>
+
+    <main id="main">
+      <section id="authSection" class="card">
+        <h2>Đăng ký / Đăng nhập</h2>
+        <div class="row">
+          <input id="email" placeholder="Email" />
+          <input id="password" type="password" placeholder="Mật khẩu" />
+        </div>
+        <div class="row">
+          <input id="name" placeholder="Tên hiển thị (tùy chọn)" />
+        </div>
+        <div class="row actions">
+          <button id="btnRegister">Đăng ký</button>
+          <button id="btnLogin">Đăng nhập</button>
+          <button id="btnLogout" class="secondary hidden">Đăng xuất</button>
+        </div>
+        <div id="authMsg" class="muted"></div>
+      </section>
+
+      <section id="feedSection" class="card hidden">
+        <h2>Bảng tin</h2>
+        <div class="new-post">
+          <input id="postTitle" placeholder="Tiêu đề" />
+          <textarea id="postBody" placeholder="Viết gì đó..."></textarea>
+          <div class="row">
+            <input type="file" id="postImage" accept="image/*" />
+          </div>
+          <div class="row actions">
+            <button id="btnPost">Đăng bài</button>
+            <button id="btnRefresh">Làm mới</button>
+          </div>
+        </div>
+        <div id="posts" class="posts"></div>
+      </section>
+
+      <section id="about" class="card small muted">
+        <strong>Lưu ý:</strong> Bạn phải cấu hình bảng `users` và `posts` trong Supabase (mình đã gửi SQL trước đó).
+        Ngoài ra hãy tạo **Storage bucket** tên <code>public</code> và cho phép public access để hiển thị ảnh.
+      </section>
+    </main>
+
+    <footer>
+      <div class="muted">Mini Social • Supabase • Deploy lên Vercel để trở thành public website</div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
